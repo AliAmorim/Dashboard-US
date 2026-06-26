@@ -1,0 +1,1460 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard · User Stories</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --fg: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #c96442;
+      --accent-on: #ffffff;
+      --accent-soft: rgba(201, 100, 66, 0.10);
+      --accent-glow: rgba(201, 100, 66, 0.18);
+      --accent-light: #d4876a;
+      --fg-soft: rgba(15, 23, 42, 0.04);
+      --success: #10b981;
+      --success-dark: #059669;
+      --warn: #f59e0b;
+      --warn-dark: #d97706;
+      --danger: #ef4444;
+      --danger-dark: #dc2626;
+      --info: #3b82f6;
+      --info-dark: #2563eb;
+      --muted-light: #94a3b8;
+      --surface-subtle: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --surface-dark: #1e293b;
+      --border-hover: #cbd5e1;
+      --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+      --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace;
+      --fs-h1: clamp(28px, 4vw, 44px);
+      --fs-h2: clamp(20px, 3vw, 30px);
+      --fs-h3: 17px;
+      --fs-lead: 15px;
+      --fs-body: 14px;
+      --fs-meta: 12px;
+      --gap-xs: 6px;
+      --gap-sm: 10px;
+      --gap-md: 16px;
+      --gap-lg: 24px;
+      --gap-xl: 40px;
+      --gap-2xl: 64px;
+      --container: 1200px;
+      --gutter: 20px;
+      --radius: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05), 0 1px 1px rgba(0,0,0,0.03);
+      --shadow-md: 0 4px 6px rgba(0,0,0,0.04), 0 2px 4px rgba(0,0,0,0.03);
+      --shadow-lg: 0 10px 15px rgba(0,0,0,0.04), 0 4px 6px rgba(0,0,0,0.02);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: var(--fs-body);
+      line-height: 1.55;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    p { text-wrap: pretty; }
+    h1, h2, h3 { text-wrap: balance; }
+
+    .container {
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+    .section {
+      padding-block: clamp(28px, 4vw, 56px);
+    }
+
+    .topnav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .topnav::before {
+      content: '';
+      display: block;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light), var(--accent));
+      background-size: 200% 100%;
+    }
+    .topnav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-block: 10px;
+    }
+    .topnav .logo {
+      font-family: var(--font-display); font-size: 17px; font-weight: 600;
+      letter-spacing: -0.01em;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .topnav .logo .mark {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px;
+      background: var(--accent);
+      color: var(--accent-on);
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .topnav .logo span { color: var(--accent); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s;
+    }
+    .card:hover { box-shadow: var(--shadow-md); }
+    .card-flat { background: transparent; border: 0; padding: 0; box-shadow: none; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap-lg); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-lg); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap-md); }
+    .grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: var(--gap-lg); align-items: start; }
+    @media (max-width: 920px) {
+      .grid-2, .grid-3, .grid-4, .grid-2-1 { grid-template-columns: 1fr; }
+    }
+
+    .h2, h2 { font-family: var(--font-display); font-size: var(--fs-h2); line-height: 1.2; letter-spacing: -0.02em; margin: 0; font-weight: 600; }
+    .h3, h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; margin: 0; }
+    .lead { font-size: var(--fs-lead); line-height: 1.6; color: var(--muted); margin: 0; }
+    .meta { font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--muted); }
+    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .eyebrow {
+      font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); margin: 0 0 var(--gap-sm);
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 13px; font-weight: 500;
+      transition: transform 0.05s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent); color: var(--accent-on); border-color: var(--accent); box-shadow: 0 1px 2px color-mix(in srgb, var(--accent) 20%, transparent); }
+    .btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, black); box-shadow: 0 2px 4px color-mix(in srgb, var(--accent) 30%, transparent); }
+    .btn-secondary { background: transparent; color: var(--fg); border-color: var(--border); }
+    .btn-secondary:hover { background: var(--surface-hover); border-color: var(--border-hover); }
+    .btn-sm { padding: 6px 14px; font-size: 12px; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .input, .select {
+      width: 100%;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--fg);
+      font: inherit;
+      font-size: 13px;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+    .input:hover, .select:hover { background: var(--surface-hover); }
+    .input:focus, .select:focus {
+      background: var(--surface);
+      border-color: var(--accent);
+      outline: none;
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .ds-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .ds-table th, .ds-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    .ds-table thead th { border-top: 1px solid var(--border); }
+    .ds-table th {
+      color: var(--muted); font-weight: 600;
+      font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      background: var(--surface-subtle);
+    }
+    .ds-table tbody tr { transition: background 0.12s; }
+    .ds-table tbody tr:hover { background: var(--surface-hover); }
+    .ds-table tbody tr:active { background: color-mix(in srgb, var(--border), transparent 20%); }
+
+    .pagefoot { padding-block: var(--gap-lg); color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); }
+
+    .hero-dash {
+      text-align: center;
+      padding-block: clamp(28px, 5vw, 56px);
+    }
+    .hero-dash h1 { margin-bottom: var(--gap-sm); }
+    .hero-dash .lead { max-width: 48ch; margin: 0 auto; }
+
+    .drop-zone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 24px;
+      text-align: center;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      background: var(--surface);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+    .drop-zone:hover, .drop-zone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: var(--shadow-md);
+    }
+    .drop-zone .drop-icon {
+      width: 44px; height: 44px;
+      margin: 0 auto var(--gap-md);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: grid; place-items: center;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 6%, transparent);
+    }
+    .drop-zone .drop-icon svg { width: 22px; height: 22px; }
+    .drop-zone h3 { margin-bottom: 4px; }
+    .drop-zone p { color: var(--muted); font-size: 14px; margin: 0; }
+    .drop-zone .file-hint { font-size: 12px; color: var(--muted); margin-top: var(--gap-sm); }
+    .drop-zone.loaded { border-style: solid; border-color: var(--success); background: color-mix(in srgb, var(--success) 4%, transparent); }
+    .drop-zone.loaded .file-name { color: var(--success); font-weight: 500; }
+
+    .stat-card {
+      text-align: center;
+      padding: 18px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s, transform 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+    .stat-card .stat-icon {
+      width: 32px; height: 32px;
+      margin: 0 auto 8px;
+      border-radius: 8px;
+      display: grid; place-items: center;
+      font-size: 16px;
+    }
+    .stat-card .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-weight: 600;
+    }
+    .stat-card .stat-label {
+      color: var(--muted); font-size: 12px;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+    .stat-card .stat-trend {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      margin-top: 6px;
+      opacity: 0.6;
+    }
+    .stat-card.status-total .stat-num { color: var(--fg); }
+    .stat-card.status-novo .stat-num { color: var(--accent); }
+    .stat-card.status-andamento .stat-num { color: var(--warn-dark); }
+    .stat-card.status-desenvolvimento .stat-num { color: var(--muted); }
+    .stat-card.status-encerrado .stat-num { color: var(--success-dark); }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap-lg);
+      align-items: start;
+    }
+    .chart-grid .card { padding: 18px 20px; }
+    @media (max-width: 1100px) { .chart-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .chart-grid { grid-template-columns: 1fr; } }
+
+    .chart-card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .chart-card-header h3 {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0;
+    }
+    .chart-card-header .chart-type-toggle {
+      font-size: 11px; color: var(--muted);
+      cursor: pointer;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      font-family: var(--font-mono);
+      transition: background 0.15s;
+    }
+    .chart-card-header .chart-type-toggle:hover { background: var(--surface-hover); }
+
+    .chart-wrap {
+      padding: 4px 0;
+      min-height: 80px;
+    }
+    .chart-bar-row {
+      display: flex; align-items: center; gap: var(--gap-sm);
+      margin-bottom: var(--gap-xs);
+    }
+    .chart-bar-label {
+      width: 100px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .chart-bar-track {
+      flex: 1;
+      height: 24px;
+      background: var(--surface-hover);
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+    }
+    .chart-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.6s ease;
+      display: flex; align-items: center; justify-content: flex-end;
+      padding-right: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      min-width: 28px;
+    }
+    .chart-bar-fill.fill-novo { background: var(--accent); color: var(--accent-on); }
+    .chart-bar-fill.fill-andamento { background: var(--warn); color: var(--accent-on); }
+    .chart-bar-fill.fill-desenvolvimento { background: var(--muted-light); color: var(--accent-on); }
+    .chart-bar-fill.fill-encerrado { background: var(--success); color: var(--accent-on); }
+    .chart-bar-fill.fill-alta { background: var(--danger); color: var(--accent-on); }
+    .chart-bar-fill.fill-regular { background: var(--warn); color: var(--accent-on); }
+    .chart-bar-fill.fill-baixa { background: var(--info); color: var(--accent-on); }
+    .chart-bar-fill.fill-sem { background: var(--muted-light); color: var(--accent-on); }
+
+    .donut-wrap {
+      display: flex; align-items: center; gap: 16px;
+      flex-wrap: wrap;
+    }
+    .donut-svg-wrap { flex-shrink: 0; }
+    .donut-svg-wrap svg { display: block; }
+    .donut-legend { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 100px; }
+    .donut-legend-item {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px;
+    }
+    .donut-legend-item .dot {
+      width: 8px; height: 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .donut-legend-item .lbl { color: var(--muted); text-transform: uppercase; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.04em; }
+    .donut-legend-item .val { margin-left: auto; font-family: var(--font-mono); font-weight: 600; font-size: 12px; }
+
+    .chart-hidden { display: none !important; }
+
+    .filter-section-wrap .card {
+      background: var(--surface-subtle);
+      border-color: transparent;
+      box-shadow: none;
+      padding: 12px 20px;
+    }
+    .filter-bar-horizontal {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--gap-md);
+      flex-wrap: wrap;
+    }
+    .filter-bar-horizontal .select {
+      min-width: 150px;
+      border-radius: 999px;
+      padding: 7px 12px;
+      background: var(--surface);
+      border-color: var(--border);
+      font-size: 13px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .filter-bar-horizontal .select:hover { background: var(--surface-hover); }
+    .filter-bar-horizontal .select:focus {
+      background: var(--surface);
+      border-color: var(--accent);
+      outline: none;
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .filter-bar-horizontal .field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 130px;
+      flex: 1 1 120px;
+    }
+    .filter-bar-horizontal .field label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .filter-bar-horizontal .field .select { width: 100%; }
+    .filter-bar-horizontal .btn { flex-shrink: 0; }
+
+    .filter-bar {
+      display: flex; align-items: center; gap: var(--gap-md);
+      flex-wrap: wrap;
+      margin-bottom: var(--gap-md);
+    }
+    .filter-bar .filter-meta { font-size: 12px; color: var(--muted); margin-left: auto; }
+
+    .table-wrap { overflow-x: auto; }
+    .table-wrap table { min-width: 700px; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .badge.b-novo { background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent); }
+    .badge.b-andamento { background: color-mix(in srgb, var(--warn) 12%, transparent); color: var(--warn-dark); }
+    .badge.b-desenvolvimento { background: color-mix(in srgb, var(--muted) 10%, transparent); color: var(--muted); }
+    .badge.b-encerrado { background: color-mix(in srgb, var(--success) 10%, transparent); color: var(--success-dark); }
+    .badge.b-alta { background: color-mix(in srgb, var(--danger) 10%, transparent); color: var(--danger-dark); }
+    .badge.b-regular { background: color-mix(in srgb, var(--warn) 12%, transparent); color: var(--warn-dark); }
+    .badge.b-baixa { background: color-mix(in srgb, var(--info) 10%, transparent); color: var(--info-dark); }
+    .badge.b-sem { background: color-mix(in srgb, var(--muted) 8%, transparent); color: var(--muted); }
+
+
+    .empty-state {
+      text-align: center;
+      padding: var(--gap-2xl) var(--gap-lg);
+      color: var(--muted);
+    }
+    .empty-state svg { width: 44px; height: 44px; margin-bottom: var(--gap-md); opacity: 0.3; stroke-width: 1.5; }
+    .empty-state h3 { color: var(--fg); margin-bottom: 4px; font-weight: 600; }
+
+    .flex-row { display: flex; align-items: center; gap: var(--gap-md); flex-wrap: wrap; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      :root { --gutter: 12px; }
+      .chart-bar-label { width: 70px; font-size: 9px; }
+      .filter-bar .select { min-width: 120px; }
+      .stat-card { padding: 12px 12px; }
+      .stat-card .stat-num { font-size: 24px; }
+      .drop-zone { padding: 20px 16px; }
+      .drop-zone .drop-icon { width: 32px; height: 32px; }
+      .drop-zone .drop-icon svg { width: 16px; height: 16px; }
+      .filter-bar-horizontal { flex-direction: column; align-items: stretch; }
+      .filter-bar-horizontal .field { min-width: 100%; }
+      .chart-grid { grid-template-columns: 1fr; }
+      .donut-wrap { flex-direction: column; align-items: flex-start; }
+      .filter-section-wrap .card { padding: 10px 14px; }
+    }
+
+    @media print {
+      .topnav { position: static; backdrop-filter: none; box-shadow: none; }
+      .topnav::before { display: none; }
+      .drop-zone, #uploadSection .btn, #loadSampleBtn { display: none !important; }
+      .section { padding-block: 12px; page-break-inside: avoid; }
+      .card { break-inside: avoid; box-shadow: none; border: 1px solid var(--border); }
+      .card:hover { box-shadow: none; }
+      .btn { display: none !important; }
+      .no-print { display: none !important; }
+      body { background: white; }
+      .filter-bar button { display: none; }
+      .chart-bar-fill { transition: none; }
+      #uploadSection { display: none !important; }
+      .stats-grid-wrap { break-inside: avoid; }
+      .chart-grid { break-inside: avoid; }
+      .table-wrap { break-inside: avoid; }
+      .filter-section-wrap { display: none !important; }
+      .stat-card { box-shadow: none; border: 1px solid var(--border); }
+      .stat-card:hover { transform: none; box-shadow: none; }
+    }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: var(--surface-dark); color: var(--accent-on); padding: 10px 22px;
+      border-radius: 999px; font-size: 13px; font-weight: 500; z-index: 999;
+      opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--fg) 15%, transparent);
+    }
+    .toast.show { opacity: 1; }
+
+    .view-toggle {
+      display: flex; align-items: center; gap: 2px;
+      background: var(--surface-hover);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .view-toggle button {
+      border: none; background: transparent;
+      padding: 4px 8px; border-radius: 999px;
+      font-size: 11px; font-family: var(--font-mono);
+      color: var(--muted); cursor: pointer; transition: all 0.15s;
+    }
+    .view-toggle button.active {
+      background: var(--surface);
+      color: var(--fg);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+  </style>
+</head>
+<body>
+  <header class="topnav">
+    <div class="container topnav-inner">
+      <span class="logo"><span class="mark">◆</span> Dashboard <span>de User Stories</span></span>
+      <span class="meta" id="fileStatus">Nenhum arquivo carregado</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="section hero-dash" data-od-id="hero">
+      <div class="container">
+        <p class="eyebrow">Painel analítico</p>
+        <h1>Dashboard de User Stories</h1>
+        <p class="lead">Importe sua planilha CSV para visualizar a distribuição de status, prioridades e sistemas. Filtre, analise e exporte relatórios.</p>
+      </div>
+    </section>
+
+    <section class="section" data-od-id="upload" style="padding-block: 0;">
+      <div class="container">
+        <div class="drop-zone" id="dropZone">
+          <div class="drop-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 3v12M8 7l4-4 4 4"/>
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+            </svg>
+          </div>
+          <h3>Arraste um arquivo CSV aqui</h3>
+          <p>ou clique para selecionar</p>
+          <p class="file-hint">Formatos aceitos: .csv (separado por vírgulas)</p>
+          <input type="file" accept=".csv" id="fileInput" style="display:none">
+          <div class="file-name hidden" style="margin-top: var(--gap-sm);"></div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section hidden" data-od-id="stats" id="statsSection" style="padding-block: 24px 0;">
+      <div class="container">
+        <div class="grid-4" id="statsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section hidden" data-od-id="filters" id="filterSection" style="padding-block: 16px 0;">
+      <div class="container filter-section-wrap">
+        <div class="card">
+          <div class="filter-bar-horizontal">
+            <div class="field">
+              <label for="filterResponsavel"><span id="filterRespLabel">Responsável</span></label>
+              <select class="select" id="filterResponsavel">
+                <option value="todos">Todos</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filterStatus">Status</label>
+              <select class="select" id="filterStatus">
+                <option value="todos">Todos os status</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filterPrioridade">Prioridade</label>
+              <select class="select" id="filterPrioridade">
+                <option value="todos">Todas</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filterTagSistemaModulo" id="filterModLabel">Sistema/Tag</label>
+              <select class="select" id="filterTagSistemaModulo">
+                <option value="todos">Todos</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filterCategoria">Categoria</label>
+              <select class="select" id="filterCategoria">
+                <option value="todos">Todas</option>
+              </select>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="clearFiltersBtn">Limpar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hidden" data-od-id="charts" id="chartSection" style="padding-block: 16px 0;">
+      <div class="container">
+        <div class="chart-grid" id="chartGrid">
+          <div class="card" id="chartStatusCard">
+            <div class="chart-card-header">
+              <h3>Por Status</h3>
+              <div class="view-toggle" data-chart="status">
+                <button class="active" data-view="bars">Barras</button>
+                <button data-view="donut">Donut</button>
+              </div>
+            </div>
+            <div class="chart-wrap" id="chartStatusBars"></div>
+            <div class="chart-wrap chart-hidden" id="chartStatusDonut"></div>
+          </div>
+          <div class="card" id="chartPrioridadeCard">
+            <div class="chart-card-header">
+              <h3>Por Prioridade</h3>
+              <div class="view-toggle" data-chart="prioridade">
+                <button class="active" data-view="bars">Barras</button>
+                <button data-view="donut">Donut</button>
+              </div>
+            </div>
+            <div class="chart-wrap" id="chartPrioridadeBars"></div>
+            <div class="chart-wrap chart-hidden" id="chartPrioridadeDonut"></div>
+          </div>
+          <div class="card" id="chartModuloCard">
+            <div class="chart-card-header">
+              <h3 id="chartModTitle">Por Sistema/Tag</h3>
+            </div>
+            <div class="chart-wrap" id="chartModuloWrap"></div>
+          </div>
+          <div class="card" id="chartCategoriaCard">
+            <div class="chart-card-header">
+              <h3>Por Categoria</h3>
+            </div>
+            <div class="chart-wrap" id="chartCategoriaWrap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hidden" data-od-id="table" id="tableSection" style="padding-block: 16px;">
+      <div class="container">
+        <div class="card card-flat">
+          <div class="filter-bar">
+            <span class="meta" id="resultCount">—</span>
+            <button class="btn btn-primary btn-sm" id="exportBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              Exportar CSV
+            </button>
+            <button class="btn btn-secondary btn-sm" id="exportDashboardBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              Exportar Dashboard
+            </button>
+            <button class="btn btn-secondary btn-sm" id="shareBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+              Compartilhar
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table class="ds-table" id="dataTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Status</th>
+                  <th>Prioridade</th>
+                  <th>Título</th>
+                  <th id="thResp">Responsável</th>
+                  <th id="thModulo">Sistema/Tag</th>
+                  <th>Categoria</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+          <div class="empty-state hidden" id="emptyState">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 8v4m0 4h.01"/>
+            </svg>
+            <h3>Nenhum resultado</h3>
+            <p>Tente ajustar os filtros para encontrar tickets.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pagefoot">
+    <div class="container">
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--gap-sm);">
+        <span>© Dashboard de User Stories</span>
+        <span class="meta">Importe seu CSV para começar</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function() {
+      let COL_STATUS = 'Status';
+      let COL_ID = 'ID';
+      let COL_TITULO = 'Título';
+      let COL_RESP = 'Responsável';
+      let COL_PRIORIDADE = 'Prioridade';
+      let COL_TAG_SISTEMA_MODULO = 'Sistema/Tag';
+      let COL_CATEGORIA = 'Categoria';
+      let COL_ITEM = 'Item';
+
+      let allData = [];
+      let uniqueResponsaveis = [];
+      let uniqueStatus = [];
+      let uniquePrioridade = [];
+      let uniqueTagSistemaModulo = [];
+      let uniqueCategoria = [];
+
+      const dropZone = document.getElementById('dropZone');
+      const fileInput = document.getElementById('fileInput');
+      const fileStatus = document.getElementById('fileStatus');
+      const statsSection = document.getElementById('statsSection');
+      const filterSection = document.getElementById('filterSection');
+      const chartSection = document.getElementById('chartSection');
+      const tableSection = document.getElementById('tableSection');
+      const statsGrid = document.getElementById('statsGrid');
+      const tableBody = document.getElementById('tableBody');
+      const filterResp = document.getElementById('filterResponsavel');
+      const filterStatus = document.getElementById('filterStatus');
+      const filterPrioridade = document.getElementById('filterPrioridade');
+      const filterTagSistemaModulo = document.getElementById('filterTagSistemaModulo');
+      const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+      const resultCount = document.getElementById('resultCount');
+      const emptyState = document.getElementById('emptyState');
+      const exportBtn = document.getElementById('exportBtn');
+
+      function parseCSV(text) {
+        const lines = [];
+        let current = [];
+        let field = '';
+        let inQuotes = false;
+        for (let i = 0; i < text.length; i++) {
+          const c = text[i];
+          if (inQuotes) {
+            if (c === '"') {
+              if (text[i + 1] === '"') { field += '"'; i++; }
+              else { inQuotes = false; }
+            } else { field += c; }
+          } else {
+            if (c === '"') { inQuotes = true; }
+            else if (c === ',') { current.push(field.trim()); field = ''; }
+            else if (c === '\n' || c === '\r') {
+              if (c === '\r' && text[i + 1] === '\n') i++;
+              if (field.trim() || current.length > 0) { current.push(field.trim()); }
+              if (current.length > 0) { lines.push(current); }
+              current = [];
+              field = '';
+            } else { field += c; }
+          }
+        }
+        if (field.trim() || current.length > 0) {
+          current.push(field.trim());
+          lines.push(current);
+        }
+        return lines;
+      }
+
+      function parseCSVToObjects(text) {
+        const rows = parseCSV(text);
+        if (rows.length < 2) return [];
+        const headers = rows[0].map(h => h.trim());
+
+        const hl = headers.map(h => h.toLowerCase().replace(/[\s\/]+/g, ''));
+        const findCol = (...candidates) => {
+          const clean = c => c.toLowerCase().replace(/[\s\/]+/g, '');
+          for (const c of candidates) {
+            const cc = clean(c);
+            const idx = hl.indexOf(cc);
+            if (idx !== -1) return headers[idx];
+          }
+          for (const c of candidates) {
+            const cc = clean(c);
+            for (let i = 0; i < hl.length; i++) {
+              if (hl[i] === cc || hl[i].startsWith(cc + '(') || hl[i].startsWith(cc + '（')) return headers[i];
+            }
+          }
+          return null;
+        };
+
+        const detectedStatus = findCol('Status');
+        const detectedId = findCol('ID');
+        const detectedItem = findCol('Item');
+        const detectedTitulo = findCol('Título do Ticket', 'Título', 'Titulo do Ticket', 'Titulo');
+        const detectedResp = findCol('Responsável', 'Responsavel', 'Solicitante');
+        const detectedPrioridade = findCol('Prioridade');
+        const detectedTagSistemaModulo = findCol('Sistema/Tag', 'Tag Sistema/Módulo', 'TagSistema/Modulo', 'TagSistemaTag', 'Módulo / Categoria', 'Módulo / Área', 'Módulo', 'Modulo');
+        const detectedCategoria = findCol('Categoria');
+
+        if (detectedStatus) COL_STATUS = detectedStatus;
+        if (detectedId) COL_ID = detectedId;
+        if (detectedItem) COL_ITEM = detectedItem;
+        if (detectedTitulo) COL_TITULO = detectedTitulo;
+        if (detectedResp) COL_RESP = detectedResp;
+        if (detectedPrioridade) COL_PRIORIDADE = detectedPrioridade;
+        if (detectedTagSistemaModulo) COL_TAG_SISTEMA_MODULO = detectedTagSistemaModulo;
+        if (detectedCategoria) COL_CATEGORIA = detectedCategoria;
+
+        if (COL_RESP === 'Solicitante') {
+          document.getElementById('filterRespLabel').textContent = 'Solicitante';
+          document.getElementById('thResp').textContent = 'Solicitante';
+        }
+        if (COL_TAG_SISTEMA_MODULO === 'Sistema/Tag') {
+          const th = document.getElementById('thModulo');
+          if (th) th.textContent = 'Sistema/Tag';
+          const filterLbl = document.getElementById('filterModLabel');
+          if (filterLbl) filterLbl.textContent = 'Sistema/Tag';
+          const chartTitle = document.getElementById('chartModTitle');
+          if (chartTitle) chartTitle.textContent = 'Por Sistema / Tag';
+        }
+
+        return rows.slice(1).map(row => {
+          const obj = {};
+          headers.forEach((h, i) => { obj[h] = (row[i] || '').trim(); });
+
+          if (COL_ITEM && !COL_ID && !COL_TITULO) {
+            const itemVal = obj[COL_ITEM] || '';
+            const match = itemVal.match(/^(\d+)\s+(.*)/);
+            if (match) {
+              obj['_id'] = match[1];
+              obj['_titulo'] = match[2];
+            } else {
+              obj['_id'] = '';
+              obj['_titulo'] = itemVal;
+            }
+          }
+          return obj;
+        }).filter(r => r[COL_STATUS] || r[COL_TITULO] || objHasTitulo(r));
+      }
+
+      function objHasTitulo(r) {
+        return r && r._titulo && r._titulo !== '';
+      }
+
+      function getId(obj) {
+        if (COL_ID && obj[COL_ID]) return obj[COL_ID];
+        if (obj._id) return obj._id;
+        return '';
+      }
+
+      function getTitulo(obj) {
+        if (COL_TITULO && obj[COL_TITULO]) return obj[COL_TITULO];
+        if (obj._titulo) return obj._titulo;
+        return '';
+      }
+
+      function getVal(obj, col) {
+        const v = obj[col];
+        return v && v !== '' && v !== '—' && v !== '−' && v !== '-' && v !== '(vazio)' ? v : null;
+      }
+
+      function processData(data) {
+        allData = data;
+        const respSet = new Set();
+        const statusSet = new Set();
+        const prioridadeSet = new Set();
+        const tagSistemaSet = new Set();
+        const categoriaSet = new Set();
+        data.forEach(d => {
+          const r = getVal(d, COL_RESP); if (r) respSet.add(r);
+          const s = getVal(d, COL_STATUS); if (s) statusSet.add(s);
+          const p = getVal(d, COL_PRIORIDADE); if (p) prioridadeSet.add(p);
+          const m = getVal(d, COL_TAG_SISTEMA_MODULO); if (m) tagSistemaSet.add(m);
+          const c = getVal(d, COL_CATEGORIA); if (c) categoriaSet.add(c);
+        });
+        uniqueResponsaveis = Array.from(respSet).sort();
+        uniqueStatus = Array.from(statusSet).sort();
+        uniquePrioridade = Array.from(prioridadeSet).sort((a, b) => {
+          const order = { 'Alta': 0, 'Média': 1, 'Media': 2, 'Regular': 3, 'Baixa': 4 };
+          return (order[a] ?? 99) - (order[b] ?? 99);
+        });
+        uniqueTagSistemaModulo = Array.from(tagSistemaSet).sort();
+        uniqueCategoria = Array.from(categoriaSet).sort();
+
+        populateFilters();
+        renderStats();
+        renderAllCharts();
+        renderTable();
+        showSections();
+      }
+
+      function populateFilters() {
+        const curResp = filterResp.value;
+        filterResp.innerHTML = '<option value="todos">Todos os responsáveis</option>';
+        uniqueResponsaveis.forEach(r => {
+          filterResp.innerHTML += `<option value="${escHtml(r)}">${escHtml(r)}</option>`;
+        });
+        if (curResp !== 'todos' && uniqueResponsaveis.includes(curResp)) filterResp.value = curResp;
+        else filterResp.value = 'todos';
+
+        const curStatus = filterStatus.value;
+        filterStatus.innerHTML = '<option value="todos">Todos os status</option>';
+        uniqueStatus.forEach(s => {
+          filterStatus.innerHTML += `<option value="${escHtml(s)}">${escHtml(s)}</option>`;
+        });
+        if (curStatus !== 'todos' && uniqueStatus.includes(curStatus)) filterStatus.value = curStatus;
+        else filterStatus.value = 'todos';
+
+        const curPri = filterPrioridade.value;
+        filterPrioridade.innerHTML = '<option value="todos">Todas</option>';
+        uniquePrioridade.forEach(p => {
+          filterPrioridade.innerHTML += `<option value="${escHtml(p)}">${escHtml(p)}</option>`;
+        });
+        if (curPri !== 'todos' && uniquePrioridade.includes(curPri)) filterPrioridade.value = curPri;
+        else filterPrioridade.value = 'todos';
+
+        const curTagSis = filterTagSistemaModulo.value;
+        filterTagSistemaModulo.innerHTML = '<option value="todos">Todos</option>';
+        uniqueTagSistemaModulo.forEach(m => {
+          filterTagSistemaModulo.innerHTML += `<option value="${escHtml(m)}">${escHtml(m)}</option>`;
+        });
+        if (curTagSis !== 'todos' && uniqueTagSistemaModulo.includes(curTagSis)) filterTagSistemaModulo.value = curTagSis;
+        else filterTagSistemaModulo.value = 'todos';
+
+        const filterCategoria = document.getElementById('filterCategoria');
+        const curCat = filterCategoria.value;
+        filterCategoria.innerHTML = '<option value="todos">Todas</option>';
+        uniqueCategoria.forEach(c => {
+          filterCategoria.innerHTML += `<option value="${escHtml(c)}">${escHtml(c)}</option>`;
+        });
+        if (curCat !== 'todos' && uniqueCategoria.includes(curCat)) filterCategoria.value = curCat;
+        else filterCategoria.value = 'todos';
+      }
+
+      function getFilteredData() {
+        const respVal = filterResp.value;
+        const statusVal = filterStatus.value;
+        const priVal = filterPrioridade.value;
+        const tagSisVal = filterTagSistemaModulo.value;
+        const catVal = document.getElementById('filterCategoria').value;
+        return allData.filter(d => {
+          if (respVal !== 'todos') {
+            const r = getVal(d, COL_RESP);
+            if (!r || r !== respVal) return false;
+          }
+          if (statusVal !== 'todos') {
+            const s = getVal(d, COL_STATUS);
+            if (!s || s !== statusVal) return false;
+          }
+          if (priVal !== 'todos') {
+            const p = getVal(d, COL_PRIORIDADE);
+            if (!p || p !== priVal) return false;
+          }
+          if (tagSisVal !== 'todos') {
+            const m = getVal(d, COL_TAG_SISTEMA_MODULO);
+            if (!m || m !== tagSisVal) return false;
+          }
+          if (catVal !== 'todos') {
+            const c = getVal(d, COL_CATEGORIA);
+            if (!c || c !== catVal) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderStats() {
+        const total = allData.length;
+        const byStatus = {};
+        const byPrioridade = {};
+        allData.forEach(d => {
+          const s = getVal(d, COL_STATUS) || 'Sem status';
+          byStatus[s] = (byStatus[s] || 0) + 1;
+          const p = getVal(d, COL_PRIORIDADE) || '—';
+          byPrioridade[p] = (byPrioridade[p] || 0) + 1;
+        });
+        const statusOrder = ['Novo', 'Em andamento', 'Desenvolvimento', 'Encerrado'];
+
+        let html = `<div class="stat-card status-total">
+          <div class="stat-icon" style="background:rgba(15,23,42,0.06);color:var(--fg)">Σ</div>
+          <div class="stat-num num">${total}</div>
+          <div class="stat-label">Total de tickets</div>
+        </div>`;
+
+        const altaCount = byPrioridade['Alta'] || 0;
+        html += `<div class="stat-card status-andamento">
+          <div class="stat-icon" style="background:rgba(239,68,68,0.1);color:#ef4444">▲</div>
+          <div class="stat-num num">${altaCount}</div>
+          <div class="stat-label">Prioridade Alta</div>
+        </div>`;
+
+        const emAndamento = byStatus['Em andamento'] || 0;
+        html += `<div class="stat-card status-andamento">
+          <div class="stat-icon" style="background:rgba(245,158,11,0.1);color:#d97706">◉</div>
+          <div class="stat-num num">${emAndamento}</div>
+          <div class="stat-label">Em andamento</div>
+        </div>`;
+
+        statsGrid.innerHTML = html;
+      }
+
+      function renderTagCounts(data) {
+        const byStatus = {};
+        const byPrioridade = {};
+        const bySistema = {};
+        const byCategoria = {};
+        data.forEach(d => {
+          const s = getVal(d, COL_STATUS) || 'Sem status';
+          byStatus[s] = (byStatus[s] || 0) + 1;
+          const p = getVal(d, COL_PRIORIDADE) || '—';
+          byPrioridade[p] = (byPrioridade[p] || 0) + 1;
+          const m = getVal(d, COL_TAG_SISTEMA_MODULO) || 'Sem módulo';
+          bySistema[m] = (bySistema[m] || 0) + 1;
+          const c = getVal(d, COL_CATEGORIA) || 'Sem categoria';
+          byCategoria[c] = (byCategoria[c] || 0) + 1;
+        });
+        return { byStatus, byPrioridade, bySistema, byCategoria, total: data.length };
+      }
+
+      function renderAllCharts() {
+        const counts = renderTagCounts(allData);
+        renderBars('chartStatusBars', counts.byStatus, counts.total,
+          ['Novo','Em andamento','Desenvolvimento','Encerrado'],
+          { 'Novo':'fill-novo', 'Em andamento':'fill-andamento', 'Desenvolvimento':'fill-desenvolvimento', 'Encerrado':'fill-encerrado' });
+        renderDonut('chartStatusDonut', counts.byStatus, counts.total,
+          { 'Novo':'#c96442', 'Em andamento':'#f59e0b', 'Desenvolvimento':'#94a3b8', 'Encerrado':'#10b981' });
+
+        renderBars('chartPrioridadeBars', counts.byPrioridade, counts.total,
+          ['Alta','Regular','Baixa'],
+          { 'Alta':'fill-alta', 'Regular':'fill-regular', 'Baixa':'fill-baixa' });
+        renderDonut('chartPrioridadeDonut', counts.byPrioridade, counts.total,
+          { 'Alta':'#ef4444', 'Regular':'#f59e0b', 'Baixa':'#3b82f6' });
+
+        renderSistemaBars('chartModuloWrap', counts.bySistema, counts.total);
+        renderSistemaBars('chartCategoriaWrap', counts.byCategoria, counts.total);
+      }
+
+      function renderBars(containerId, data, total, order, fillMap) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        const keys = order || Object.keys(data).sort((a, b) => (data[b] || 0) - (data[a] || 0));
+        let html = '';
+        keys.forEach(k => {
+          const count = data[k] || 0;
+          const pct = total > 0 ? (count / total) * 100 : 0;
+          const fillClass = fillMap[k] || '';
+          html += `<div class="chart-bar-row">
+            <span class="chart-bar-label">${escHtml(k)}</span>
+            <div class="chart-bar-track">
+              <div class="chart-bar-fill ${fillClass}" style="width: ${Math.max(pct, count > 0 ? 4 : 0)}%">${count}</div>
+            </div>
+          </div>`;
+        });
+        container.innerHTML = html;
+      }
+
+      function renderDonut(containerId, data, total, colorMap) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        const keys = Object.keys(data).sort((a, b) => (data[b] || 0) - (data[a] || 0));
+        if (keys.length === 0) { container.innerHTML = '<p class="meta" style="padding:8px 0">Sem dados</p>'; return; }
+
+        const size = 120;
+        const cx = size / 2, cy = size / 2, r = 48;
+        const circumference = 2 * Math.PI * r;
+
+        let cumulative = 0;
+        const slices = keys.map(k => {
+          const pct = total > 0 ? (data[k] || 0) / total : 0;
+          const offset = cumulative * circumference;
+          const length = pct * circumference;
+          cumulative += pct;
+          return { key: k, pct, offset, length, color: colorMap[k] || '#94a3b8', count: data[k] || 0 };
+        });
+
+        let html = `<div class="donut-wrap">
+          <div class="donut-svg-wrap">
+            <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+              <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#f1f5f9" stroke-width="16"/>`;
+        slices.forEach(s => {
+          if (s.pct === 0) return;
+          const dasharray = `${s.length} ${circumference - s.length}`;
+          const dashoffset = -s.offset;
+          html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="16"
+            stroke-dasharray="${dasharray}" stroke-dashoffset="${dashoffset}"
+            transform="rotate(-90 ${cx} ${cy})" style="transition: stroke-dasharray 0.6s ease"/>`;
+        });
+        html += `<text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central"
+              font-family="var(--font-mono)" font-size="20" font-weight="700" fill="var(--fg)">${total}</text>
+            </svg>
+          </div>
+          <div class="donut-legend">`;
+        slices.forEach(s => {
+          html += `<div class="donut-legend-item">
+            <span class="dot" style="background:${s.color}"></span>
+            <span class="lbl">${escHtml(s.key)}</span>
+            <span class="val">${s.count}</span>
+          </div>`;
+        });
+        html += `</div></div>`;
+        container.innerHTML = html;
+      }
+
+      function renderSistemaBars(containerId, data, total) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        const keys = Object.keys(data).sort((a, b) => (data[b] || 0) - (data[a] || 0));
+        if (keys.length === 0) { container.innerHTML = '<p class="meta" style="padding:8px 0">Nenhum dado disponível.</p>'; return; }
+        const colors = ['var(--accent)', '#3b82f6', '#8b5cf6', '#06b6d4', '#f59e0b', '#64748b'];
+        let html = '';
+        keys.forEach((k, i) => {
+          const count = data[k] || 0;
+          const pct = total > 0 ? (count / total) * 100 : 0;
+          html += `<div class="chart-bar-row">
+            <span class="chart-bar-label">${escHtml(k)}</span>
+            <div class="chart-bar-track">
+              <div class="chart-bar-fill" style="width: ${Math.max(pct, count > 0 ? 4 : 0)}%;background:${colors[i % colors.length]};color:#fff">${count}</div>
+            </div>
+          </div>`;
+        });
+        container.innerHTML = html;
+      }
+
+      document.querySelectorAll('.view-toggle').forEach(group => {
+        group.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            group.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const chart = group.dataset.chart;
+            const view = btn.dataset.view;
+            const card = group.closest('.card');
+            card.querySelectorAll('.chart-wrap').forEach(w => w.classList.add('chart-hidden'));
+            const target = card.querySelector(`.chart-wrap[id$="${chart === 'status' ? 'Status' : chart === 'prioridade' ? 'Prioridade' : 'Tipo'}${view === 'donut' ? 'Donut' : 'Bars'}"]`);
+            if (target) target.classList.remove('chart-hidden');
+          });
+        });
+      });
+
+      function renderTable() {
+        const filtered = getFilteredData();
+        resultCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'ticket' : 'tickets'} encontrados`;
+
+        if (filtered.length === 0) {
+          tableBody.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+        emptyState.classList.add('hidden');
+
+        let html = '';
+        filtered.forEach(d => {
+          const status = getVal(d, COL_STATUS) || '—';
+          const statusClass = status === 'Novo' ? 'b-novo' : status === 'Em andamento' ? 'b-andamento' : status === 'Desenvolvimento' ? 'b-desenvolvimento' : 'b-encerrado';
+          const prioridade = getVal(d, COL_PRIORIDADE) || '—';
+          const priClass = prioridade === 'Alta' ? 'b-alta' : prioridade === 'Regular' ? 'b-regular' : prioridade === 'Baixa' ? 'b-baixa' : 'b-sem';
+          html += `<tr>
+            <td class="meta num">${escHtml(getId(d) || '—')}</td>
+            <td><span class="badge ${statusClass}">${escHtml(status)}</span></td>
+            <td><span class="badge ${priClass}">${escHtml(prioridade)}</span></td>
+            <td><strong>${escHtml(getTitulo(d) || '—')}</strong></td>
+            <td>${escHtml(getVal(d, COL_RESP) || '—')}</td>
+            <td>${escHtml(getVal(d, COL_TAG_SISTEMA_MODULO) || '—')}</td>
+            <td>${escHtml(getVal(d, COL_CATEGORIA) || '—')}</td>
+          </tr>`;
+        });
+        tableBody.innerHTML = html;
+      }
+
+      function showSections() {
+        statsSection.classList.remove('hidden');
+        filterSection.classList.remove('hidden');
+        chartSection.classList.remove('hidden');
+        tableSection.classList.remove('hidden');
+      }
+
+      function loadFile(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const text = e.target.result;
+          const data = parseCSVToObjects(text);
+          if (data.length === 0) {
+            alert('Nenhum dado encontrado. Verifique se o CSV tem cabeçalhos como: Status, Prioridade, Item (ID + Título), Solicitante, Sistema/Tag.');
+            return;
+          }
+          processData(data);
+          fileStatus.textContent = `${file.name} · ${data.length} tickets`;
+          dropZone.classList.add('loaded');
+          const fn = dropZone.querySelector('.file-name');
+          fn.textContent = `✓ ${file.name} carregado`;
+          fn.classList.remove('hidden');
+        };
+        reader.readAsText(file, 'UTF-8');
+      }
+
+      function escHtml(s) {
+        if (s == null) return '';
+        const d = document.createElement('div');
+        d.textContent = String(s);
+        return d.innerHTML;
+      }
+
+      function exportCSV() {
+        const filtered = getFilteredData();
+        if (filtered.length === 0) { alert('Nenhum dado para exportar.'); return; }
+        const respLabel = COL_RESP === 'Solicitante' ? 'Solicitante' : 'Responsável';
+        const header = `Status,ID,Título,${respLabel},Prioridade,Sistema/Tag,Categoria`;
+        const rows = filtered.map(d => {
+          const fields = [
+            getVal(d, COL_STATUS) || '',
+            getId(d) || '',
+            getTitulo(d) || '',
+            getVal(d, COL_RESP) || '',
+            getVal(d, COL_PRIORIDADE) || '',
+            getVal(d, COL_TAG_SISTEMA_MODULO) || '',
+            getVal(d, COL_CATEGORIA) || ''
+          ];
+          return fields.map(f => {
+            if (f.includes(',') || f.includes('"') || f.includes('\n')) return '"' + f.replace(/"/g, '""') + '"';
+            return f;
+          }).join(',');
+        });
+        const csv = '\uFEFF' + [header, ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'dashboard-user-stories-export.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function getDashboardSnapshotHTML() {
+        const filtered = getFilteredData();
+        if (filtered.length === 0) { showToast('Nenhum dado para exportar. Carregue dados primeiro.'); return null; }
+        const { byStatus, byPrioridade, bySistema, byCategoria, total } = renderTagCounts(filtered);
+        const modLabel = 'Sistema/Tag';
+        const statusOrder = ['Novo', 'Em andamento', 'Desenvolvimento', 'Encerrado'];
+        const maxStatus = Math.max(...Object.values(byStatus), 1);
+        const maxSistema = Math.max(...Object.values(bySistema), 1);
+        const maxCategoria = Math.max(...Object.values(byCategoria), 1);
+        const sortedSistemas = Object.entries(bySistema).sort((a, b) => b[1] - a[1]);
+        const sortedCategorias = Object.entries(byCategoria).sort((a, b) => b[1] - a[1]);
+
+        const statusBars = statusOrder.map(s => {
+          const pct = maxStatus > 0 ? (byStatus[s] || 0) / maxStatus * 100 : 0;
+          const fillColors = { 'Novo':'#c96442', 'Em andamento':'#f59e0b', 'Desenvolvimento':'#94a3b8', 'Encerrado':'#10b981' };
+          return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <span style="width:140px;font-family:ui-monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.04em;color:#64748b;flex-shrink:0">${s}</span>
+            <div style="flex:1;height:24px;background:#f1f5f9;border-radius:999px;overflow:hidden">
+              <div style="height:100%;border-radius:999px;width:${Math.max(pct, 8)}%;background:${fillColors[s] || '#94a3b8'};color:#fff;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-family:ui-monospace;font-size:11px;font-weight:600;min-width:28px">${byStatus[s] || 0}</div>
+            </div>
+          </div>`;
+        }).join('');
+
+        const sistemaBars = sortedSistemas.map(([name, count], i) => {
+          const pct = maxSistema > 0 ? count / maxSistema * 100 : 0;
+          const palette = ['#c96442','#3b82f6','#8b5cf6','#06b6d4','#f59e0b','#64748b'];
+          return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <span style="width:140px;font-family:ui-monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.04em;color:#64748b;flex-shrink:0">${escHtml(name)}</span>
+            <div style="flex:1;height:24px;background:#f1f5f9;border-radius:999px;overflow:hidden">
+              <div style="height:100%;border-radius:999px;width:${Math.max(pct, 8)}%;background:${palette[i % palette.length]};color:#fff;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-family:ui-monospace;font-size:11px;font-weight:600;min-width:28px">${count}</div>
+            </div>
+          </div>`;
+        }).join('');
+
+        const categoriaBars = sortedCategorias.map(([name, count], i) => {
+          const pct = maxCategoria > 0 ? count / maxCategoria * 100 : 0;
+          const palette = ['#8b5cf6','#06b6d4','#10b981','#f59e0b','#3b82f6','#c96442'];
+          return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <span style="width:140px;font-family:ui-monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.04em;color:#64748b;flex-shrink:0">${escHtml(name)}</span>
+            <div style="flex:1;height:24px;background:#f1f5f9;border-radius:999px;overflow:hidden">
+              <div style="height:100%;border-radius:999px;width:${Math.max(pct, 8)}%;background:${palette[i % palette.length]};color:#fff;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-family:ui-monospace;font-size:11px;font-weight:600;min-width:28px">${count}</div>
+            </div>
+          </div>`;
+        }).join('');
+
+        const dateStr = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+
+        const tableRows = filtered.map(d => {
+          const priColor = { 'Alta':'#dc2626', 'Regular':'#d97706', 'Baixa':'#2563eb' };
+          const pri = getVal(d, COL_PRIORIDADE) || '—';
+          const priStyle = priColor[pri] ? `color:${priColor[pri]};background:${priColor[pri]}18` : 'color:#64748b;background:#f1f5f9';
+          return `<tr>
+            <td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;font-family:ui-monospace;font-size:12px">${escHtml(getId(d) || '—')}</td>
+            <td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;font-size:13px">${escHtml(getVal(d, COL_STATUS) || '—')}</td>
+            <td style="padding:8px 12px;border-bottom:1px solid #e2e8f0"><span style="display:inline-block;padding:1px 8px;border-radius:999px;font-family:ui-monospace;font-size:11px;${priStyle}">${escHtml(pri)}</span></td>
+            <td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;font-size:13px">${escHtml(getTitulo(d) || '—')}</td>
+            <td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;font-size:13px">${escHtml(getVal(d, COL_RESP) || '—')}</td>
+            <td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;font-size:12px">${escHtml(getVal(d, COL_TAG_SISTEMA_MODULO) || '—')}</td>
+            <td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;font-size:12px">${escHtml(getVal(d, COL_CATEGORIA) || '—')}</td>
+          </tr>`;
+        }).join('');
+
+        return `<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório · Dashboard de User Stories · ${dateStr}</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:#ffffff;color:#0f172a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .report-header{text-align:center;padding:40px 24px 24px;border-bottom:1px solid #e2e8f0}
+  .report-header h1{font-family:'Inter',-apple-system,system-ui,sans-serif;font-size:clamp(26px,3vw,38px);margin:0 0 6px;letter-spacing:-0.02em}
+  .report-header .meta{color:#64748b;font-size:13px}
+  .report-header .date{font-family:ui-monospace;font-size:11px;color:#94a3b8;margin-top:2px}
+  .section{max-width:1100px;margin:0 auto;padding:28px 24px}
+  .section-title{font-size:20px;font-weight:600;margin:0 0 14px}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .stat-card{background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;text-align:center}
+  .stat-card .num{font-size:clamp(28px,4vw,42px);line-height:1;letter-spacing:-0.03em;font-weight:600;font-family:'Inter',system-ui,sans-serif}
+  .stat-card .lbl{color:#64748b;font-size:12px;margin-top:2px}
+  .charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .chart-card{background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:16px 20px}
+  .chart-card h3{font-size:14px;font-weight:600;margin:0 0 12px}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th{padding:8px 10px;text-align:left;border-bottom:2px solid #e2e8f0;color:#64748b;font-weight:600;font-family:ui-monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.04em;background:#f8fafc}
+  td{padding:6px 10px;border-bottom:1px solid #e2e8f0}
+  .report-foot{text-align:center;padding:20px;color:#94a3b8;font-size:11px;border-top:1px solid #e2e8f0}
+  @media(max-width:640px){.stat-grid,.charts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="report-header">
+  <h1>Dashboard de User Stories</h1>
+  <div class="meta">${total} tickets · gerado em ${dateStr}</div>
+  <div class="date">relatório exportado do dashboard</div>
+</div>
+<div class="section">
+  <h2 class="section-title">Visão geral</h2>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="num" style="color:#c96442">${byStatus['Novo'] || 0}</div><div class="lbl">Novo</div></div>
+    <div class="stat-card"><div class="num" style="color:#f59e0b">${byStatus['Em andamento'] || 0}</div><div class="lbl">Em andamento</div></div>
+    <div class="stat-card"><div class="num" style="color:#94a3b8">${byStatus['Desenvolvimento'] || 0}</div><div class="lbl">Desenvolvimento</div></div>
+    <div class="stat-card"><div class="num" style="color:#10b981">${byStatus['Encerrado'] || 0}</div><div class="lbl">Encerrado</div></div>
+  </div>
+</div>
+<div class="section">
+  <h2 class="section-title">Distribuições</h2>
+  <div class="charts">
+    <div class="chart-card">
+      <h3>Tickets por Status</h3>
+      ${statusBars}
+    </div>
+    <div class="chart-card">
+      <h3>Tickets por ${modLabel}</h3>
+      ${sistemaBars.length ? sistemaBars : '<p style="color:#64748b">Nenhum dado</p>'}
+    </div>
+    <div class="chart-card">
+      <h3>Tickets por Categoria</h3>
+      ${categoriaBars.length ? categoriaBars : '<p style="color:#64748b">Nenhum dado</p>'}
+    </div>
+  </div>
+</div>
+<div class="section">
+  <h2 class="section-title">Tickets (${total})</h2>
+  <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>ID</th><th>Status</th><th>Prioridade</th><th>Título</th><th>${respLabel}</th><th>${modLabel}</th><th>Categoria</th></tr></thead>
+      <tbody>${tableRows}</tbody>
+    </table>
+  </div>
+</div>
+<div class="report-foot">Dashboard de User Stories · exportado em ${dateStr}</div>
+</body>
+</html>`;
+      }
+
+      function exportDashboard() {
+        const html = getDashboardSnapshotHTML();
+        if (!html) return;
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8;' });
+        const filename = 'relatorio-user-stories-' + new Date().toISOString().slice(0,10) + '.html';
+        downloadBlob(blob, filename);
+        showToast('Relatório HTML exportado com sucesso!');
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(t._timeout);
+        t._timeout = setTimeout(() => t.classList.remove('show'), 3000);
+      }
+
+      async function shareDashboard() {
+        const html = getDashboardSnapshotHTML();
+        if (!html) return;
+        const filename = 'relatorio-user-stories-' + new Date().toISOString().slice(0,10) + '.html';
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8;' });
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [new File([blob], filename, { type: 'text/html' })] })) {
+          try {
+            await navigator.share({ title: 'Dashboard de User Stories', text: 'Relatório de tickets', files: [new File([blob], filename, { type: 'text/html' })] });
+            showToast('Compartilhado com sucesso!');
+            return;
+          } catch (e) {
+            if (e.name === 'AbortError') return;
+          }
+        }
+        downloadBlob(blob, filename);
+        showToast('Arquivo baixado! Compartilhe manualmente por email, WhatsApp etc.');
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }
+
+      dropZone.addEventListener('click', () => fileInput.click());
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+      });
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('dragover');
+      });
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files.length > 0) loadFile(files[0]);
+      });
+      fileInput.addEventListener('change', () => {
+        if (fileInput.files.length > 0) loadFile(fileInput.files[0]);
+      });
+      filterResp.addEventListener('change', renderTable);
+      filterStatus.addEventListener('change', renderTable);
+      filterPrioridade.addEventListener('change', renderTable);
+      filterTagSistemaModulo.addEventListener('change', renderTable);
+      document.getElementById('filterCategoria').addEventListener('change', renderTable);
+      clearFiltersBtn.addEventListener('click', () => {
+        filterResp.value = 'todos';
+        filterStatus.value = 'todos';
+        filterPrioridade.value = 'todos';
+        filterTagSistemaModulo.value = 'todos';
+        document.getElementById('filterCategoria').value = 'todos';
+        renderTable();
+      });
+      exportBtn.addEventListener('click', exportCSV);
+      document.getElementById('exportDashboardBtn').addEventListener('click', exportDashboard);
+      document.getElementById('shareBtn').addEventListener('click', shareDashboard);
+
+
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+﻿Status,ID,Título do Ticket,Responsável,Tag Bug,Tag Sistema/Módulo
+Novo,154390,Aulas Olímpicas - inconsistência na frequência,Thiago Vinicius Pedroso Conti,Sim,Frequência
+Novo,151369,Alerta indevido de ausência de grade horária impede lançamentos no Diário de Classe (Aplicativo),Giselly Alves Silva Rocha,Sim,Aplicativo / Grade Horária
+Novo,151239,Turmas não apresentadas após troca de professor – divergência de associação,Jacqueline Pereira De Lima,Sim,Turmas / Associação
+Novo,150537,Cards de disciplinas técnicas não exibidos no Diário de Classe,Giselly Alves Silva Rocha,Sim,Disciplinas Técnicas
+Novo,150495,Curso Farmácia - Perfil Professor Responsável e Professor Assistente,Thiago Vinicius Pedroso Conti,Não,Perfis / Curso Farmácia
+Em andamento,150506,Relatório Acompanhamento de Fechamento Gerencial apresenta pendência incorreta,Aline Da Silva Amorim,Sim,Relatórios / Fechamento
+Desenvolvimento,150504,Inconsistência na contagem de faltas – Consulta de Frequência,Aline Da Silva Amorim,Sim,Frequência
+Desenvolvimento,150508,Consulta da Frequência de aluno sem matrícula ativa,Aline Da Silva Amorim,Sim,Frequência
+Encerrado,152378,Impossibilidade de seleção de data e aula,Aline Da Silva Amorim,Sim,Tutoria
+Encerrado,150498,Turma exibida indevidamente para docente sem vínculo,Aline Da Silva Amorim,Sim,Registro / Avaliação
+Encerrado,152237,Instabilidade na visualização Card Projeto,Giselly Alves Silva Rocha,Não,Projeto
+Encerrado,152934,Alerta indevido de grade horária não encontrada,Giselly Alves Silva Rocha,Sim,Grade Horária

@@ -1,0 +1,13 @@
+﻿ID,Título,Bug?,Módulo / Categoria,Prioridade,Status
+154390,Aulas Olímpicas - inconsistência na frequência,Não,Aulas Olímpicas / Frequência,—,Novo
+151369,Alerta indevido de ausência de grade horária impede lançamentos (App),Não,Mobile / Grade Horária,Alta,Em andamento
+151239,Turmas não apresentadas após troca de professor,Não,Associação de Turmas,Alta,Em andamento
+150537,Cards de disciplinas técnicas não exibidos,Não,Disciplinas Técnicas,Alta,Em andamento
+150506,Relatório Fechamento Gerencial apresenta pendência incorreta,Sim,Fechamento,—,Desenvolvimento
+150495,Curso Farmácia - Perfil Professor Responsável/Assistente,Não,Diário de Classe,—,Novo
+150504,Inconsistência na contagem de faltas – Consulta de Frequência,Sim,Frequência,Alta,Desenvolvimento
+150508,Consulta da Frequência de aluno sem matrícula ativa,Sim,Frequência,—,Novo
+152378,[Tutoria] Impossibilidade de seleção de data e aula,Sim,Tutoria,Alta,Desenvolvimento
+150498,Município - Turma exibida indevidamente para docente sem vínculo,Não,Registro/Avaliação,—,Novo
+152237,Instabilidade na visualização Card Projeto,Não,Projeto,Regular,Em andamento
+152934,Alerta indevido de grade horária não encontrada,Não,Grade Horária,—,Novo

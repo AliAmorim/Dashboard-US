@@ -1,0 +1,13 @@
+﻿Status,Título do Ticket,Responsável,Observações
+Novo,Inconsistência na frequência das Aulas Olímpicas,Thiago Vinicius Pedroso Conti,Aguardando análise inicial
+Novo,Alerta indevido de ausência de grade horária,Giselly Alves Silva Rocha,Reportado via app
+Novo,Turmas não apresentadas após troca de professor,Aline Da Silva Amorim,Precisa validação de vínculo
+Novo,Disciplinas técnicas não exibidas,Jacqueline Pereira De Lima,Falha na listagem
+Novo,Curso Farmácia – divergência entre perfil de professor responsável e assistente,Giselly Alves Silva Rocha,Revisão de perfil
+Em andamento,Relatório de fechamento gerencial com pendência incorreta,Thiago Vinicius Pedroso Conti,Em correção
+Em andamento,Inconsistência na contagem de faltas na consulta de frequência,Aline Da Silva Amorim,Testes em progresso
+Desenvolvimento,Consulta de frequência de aluno sem matrícula ativa,Jacqueline Pereira De Lima,Ajuste de regra de negócio
+Encerrado,Impossibilidade de seleção de data e aula em tutoria,Giselly Alves Silva Rocha,Corrigido
+Encerrado,Turma exibida indevidamente para docente sem vínculo,Thiago Vinicius Pedroso Conti,Corrigido
+Encerrado,Instabilidade na visualização de card de projeto,Aline Da Silva Amorim,Corrigido
+Encerrado,Ajuste de alerta indevido de grade horária não encontrada,Jacqueline Pereira De Lima,Corrigido

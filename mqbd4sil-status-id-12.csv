@@ -1,0 +1,13 @@
+﻿Status,ID,Título do Ticket,Responsável,Tag,Tipo (Bug / Ajuste / Outro),Módulo / Área
+Novo,154390,Aulas Olímpicas - inconsistência na frequência,Thiago Vinicius Pedroso Conti,—,Bug,Frequência
+Novo,151369,Alerta indevido de ausência de grade horária impede lançamentos no Diário de Classe (Aplicativo),Giselly Alves Silva Rocha,MOBILE,Bug,Aplicativo / Grade Horária
+Novo,151239,Turmas não apresentadas após troca de professor – divergência de associação,Jacqueline Pereira De Lima,—,Bug,Turmas / Associação
+Novo,150537,Cards de disciplinas técnicas não exibidos no Diário de Classe,Giselly Alves Silva Rocha,—,Bug,Disciplinas Técnicas
+Novo,150495,Curso Farmácia - Perfil Professor Responsável e Professor Assistente,Thiago Vinicius Pedroso Conti,—,Ajuste,Perfis / Curso Farmácia
+Em andamento,150506,Relatório Acompanhamento de Fechamento Gerencial apresenta pendência incorreta para disciplina de Eletiva,Aline Da Silva Amorim,"BUG, Fechamento",Bug,Relatórios / Fechamento
+Desenvolvimento,150504,Inconsistência na contagem de faltas – Consulta de Frequência,Aline Da Silva Amorim,"BUG, Frequência",Bug,Frequência
+Desenvolvimento,150508,Consulta da Frequência de aluno sem matrícula ativa,Aline Da Silva Amorim,—,Bug,Frequência
+Encerrado,152378,Impossibilidade de seleção de data e aula,Aline Da Silva Amorim,"BUG, Tutoria",Bug,Tutoria
+Encerrado,150498,Turma exibida indevidamente para docente sem vínculo nos módulos de Registro e Avaliação,Aline Da Silva Amorim,—,Bug,Registro / Avaliação
+Encerrado,152237,Instabilidade na visualização Card Projeto,Giselly Alves Silva Rocha,Aguardando Cliente,Ajuste,Projeto
+Encerrado,152934,Alerta indevido de grade horária não encontrada,Giselly Alves Silva Rocha,Ajustado,Bug,Grade Horária
